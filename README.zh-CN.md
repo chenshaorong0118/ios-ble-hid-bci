@@ -10,18 +10,6 @@
 
 ---
 
-## iHIDCore 技术矩阵
-
-| 仓库 | 核心能力 | HID Usage Page / 传输 | 状态 |
-| :--- | :--- | :--- | :--- |
-| **[ios-ble-hid-bci](https://github.com/chenshaorong0118/ios-ble-hid-bci)** | 苹果脑机接口双向 UI 扫描反馈与编号选控 | `0x60` BCI（BLE / 兼容 USB） | 已发布 |
-| **[ios-ble-hid-multitouch](https://github.com/chenshaorong0118/ios-ble-hid-multitouch)** | 5 指绝对多点触控 + 4 方向横竖屏映射 | `0x0D` Digitizer + `0x0C` Consumer（BLE / 兼容 USB） | 已发布 |
-| **[ios-ble-hid-unicode](https://github.com/chenshaorong0118/ios-ble-hid-unicode)** | 原生 UTF-16LE Unicode & Emoji 输入（~184 字/秒） | `0x10` Unicode（BLE / 兼容 USB） | 已发布 |
-| `ios-ble-hid-braille` | VoiceOver 盲文显示器输出解析 *(规划中)* | `0x41` Braille | 规划中 |
-| `ios-ble-hid-telephony` | 电话与系统级快捷键映射 *(规划中)* | `0x0B` Telephony / `0x0C` Consumer | 规划中 |
-
----
-
 ## 真机实测验证（零 MFi！）
 
 当 ESP32-S3 通过标准加密 BLE HOGP 广播苹果官方 107 字节 **BCI HID 描述符（`Usage Page 0x60`）** 时：
@@ -104,6 +92,20 @@ arduino-cli upload  -b "$FQBN" -p <PORT> firmware/ios_ble_hid_bci
 - **并非完整控件树（Accessibility Tree）**：`BCIOutputScanInfoReport` 仅回传序号 `selectedItem`、总数 `numberOfItems`、周期哈希 `seed`、控件类型与延迟，**不提供控件文本和像素坐标**；且位于软键盘上时 iOS 出于隐私保护会将焦点字段清零。
 - **适用场景**：4 ms 级免费 UI 变更探针（`seed` / `num`）、免 MFi 脑机接口原型开发、以及无障碍外设研究。如需无蓝框干扰的精准坐标多指触控，请使用同家族 [`ios-ble-hid-multitouch`](https://github.com/chenshaorong0118/ios-ble-hid-multitouch)。
 - **硬件标识与认证**：示例固件使用 `pid.codes` 预留的本地测试专用 PnP ID（`0x1209:0x0001`），仅限研发测试。商业产品上市分发前须申请独立合法 VID/PID，并按法规完成 Bluetooth SIG Qualification 与无线电认证。
+
+---
+
+## iHIDCore 技术矩阵
+
+| 仓库 | 核心能力 | HID Usage Page / 传输 | 状态 |
+| :--- | :--- | :--- | :--- |
+| **[ios-ble-hid-bci](https://github.com/chenshaorong0118/ios-ble-hid-bci)** | 苹果脑机接口双向 UI 扫描反馈与编号选控 | `0x60` BCI（BLE / 兼容 USB） | 已发布 |
+| **[ios-ble-hid-multitouch](https://github.com/chenshaorong0118/ios-ble-hid-multitouch)** | 5 指绝对多点触控 + 4 方向横竖屏映射 | `0x0D` Digitizer + `0x0C` Consumer（BLE / 兼容 USB） | 已发布 |
+| **[ios-ble-hid-unicode](https://github.com/chenshaorong0118/ios-ble-hid-unicode)** | 原生 UTF-16LE Unicode & Emoji 输入（~184 字/秒） | `0x10` Unicode（BLE / 兼容 USB） | 已发布 |
+| `ios-ble-hid-braille` | VoiceOver 盲文显示器输出解析 *(规划中)* | `0x41` Braille | 规划中 |
+| `ios-ble-hid-telephony` | 电话与系统级快捷键映射 *(规划中)* | `0x0B` Telephony / `0x0C` Consumer | 规划中 |
+
+---
 
 ## 开源协议与商业授权
 

@@ -10,18 +10,6 @@
 
 ---
 
-## iHIDCore Family
-
-| Repository | Capability | HID Usage Page / Transport | Status |
-| :--- | :--- | :--- | :--- |
-| **[ios-ble-hid-bci](https://github.com/chenshaorong0118/ios-ble-hid-bci)** | Bidirectional Apple BCI UI scan feedback & index selection | `0x60` BCI (BLE / USB-compatible) | Available |
-| **[ios-ble-hid-multitouch](https://github.com/chenshaorong0118/ios-ble-hid-multitouch)** | 5-finger absolute multi-touch & 4-orientation mapping | `0x0D` Digitizer + `0x0C` Consumer (BLE / USB-compatible) | Available |
-| **[ios-ble-hid-unicode](https://github.com/chenshaorong0118/ios-ble-hid-unicode)** | Direct UTF-16LE Unicode & Emoji input (~184 chars/s) | `0x10` Unicode (BLE / USB-compatible) | Available |
-| `ios-ble-hid-braille` | VoiceOver Braille display feedback *(research)* | `0x41` Braille | Planned |
-| `ios-ble-hid-telephony` | Telephony & system control mapping *(research)* | `0x0B` Telephony / `0x0C` Consumer | Planned |
-
----
-
 ## Real-Device Verification (Zero MFi!)
 
 When an ESP32-S3 advertises Apple's official 107-byte **BCI HID Report Descriptor (`Usage Page 0x60`)** over standard encrypted BLE HOGP:
@@ -104,6 +92,20 @@ arduino-cli upload  -b "$FQBN" -p <PORT> firmware/ios_ble_hid_bci
 - **Not a full Accessibility Tree**: `BCIOutputScanInfoReport` provides `selectedItem`, `numberOfItems`, `seed`, `itemControlType`, and latency — it does **not** expose element text labels or screen coordinates. Software keyboard keys are zeroed out by iOS for privacy.
 - **Best suited for**: Real-time UI state-change detection (`seed` / `num`), BCI hardware prototyping without MFi, and research into accessibility-native assistive interfaces. For general coordinate tapping without onscreen scanning overlays, see [`ios-ble-hid-multitouch`](https://github.com/chenshaorong0118/ios-ble-hid-multitouch).
 - **Hardware identifiers & certification**: Uses the `pid.codes` test-only PnP ID (`0x1209:0x0001`) strictly for prototyping. Commercial hardware must obtain its own VID/PID and complete Bluetooth SIG Qualification and applicable regulatory certifications.
+
+---
+
+## iHIDCore Family
+
+| Repository | Capability | HID Usage Page / Transport | Status |
+| :--- | :--- | :--- | :--- |
+| **[ios-ble-hid-bci](https://github.com/chenshaorong0118/ios-ble-hid-bci)** | Bidirectional Apple BCI UI scan feedback & index selection | `0x60` BCI (BLE / USB-compatible) | Available |
+| **[ios-ble-hid-multitouch](https://github.com/chenshaorong0118/ios-ble-hid-multitouch)** | 5-finger absolute multi-touch & 4-orientation mapping | `0x0D` Digitizer + `0x0C` Consumer (BLE / USB-compatible) | Available |
+| **[ios-ble-hid-unicode](https://github.com/chenshaorong0118/ios-ble-hid-unicode)** | Direct UTF-16LE Unicode & Emoji input (~184 chars/s) | `0x10` Unicode (BLE / USB-compatible) | Available |
+| `ios-ble-hid-braille` | VoiceOver Braille display feedback *(research)* | `0x41` Braille | Planned |
+| `ios-ble-hid-telephony` | Telephony & system control mapping *(research)* | `0x0B` Telephony / `0x0C` Consumer | Planned |
+
+---
 
 ## License & Commercial Use
 
